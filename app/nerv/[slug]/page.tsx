@@ -11,8 +11,9 @@ export function generateStaticParams() {
   return modules.map((m) => ({ slug: m.slug }))
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }): Metadata {
-  const m = modules.find((x) => x.slug === params.slug)
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
+  const { slug } = await params
+  const m = modules.find((x) => x.slug === slug)
   if (!m) return {}
   const url = `https://stealthcyber.io/nerv/${m.slug}`
   return {
@@ -23,8 +24,9 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
   }
 }
 
-export default function NervModulePage({ params }: { params: { slug: string } }) {
-  const index = modules.findIndex((m) => m.slug === params.slug)
+export default async function NervModulePage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug } = await params
+  const index = modules.findIndex((m) => m.slug === slug)
   if (index === -1) notFound()
 
   const m = modules[index]

@@ -32,7 +32,7 @@ export default function PrivacyPolicyPage() {
               and applicable United States privacy legislation including the California Consumer Privacy Act (CCPA)
               and the California Privacy Rights Act (CPRA).
             </p>
-            <p className="text-stealth-gray text-sm mt-4">Last updated: 18 March 2026</p>
+            <p className="text-stealth-gray text-sm mt-4">Last updated: 29 December 2026</p>
           </div>
         </div>
       </section>
@@ -191,6 +191,9 @@ export default function PrivacyPolicyPage() {
               </p>
               <p className="text-stealth-gray leading-relaxed">
                 Our third-party service providers may also store or process data in jurisdictions outside of Australia. We require these providers to maintain appropriate safeguards and comply with applicable data protection laws.
+              </p>
+              <p className="text-stealth-gray leading-relaxed mt-4">
+                In particular, this website is hosted on Microsoft Azure Static Web Apps in Azure's East Asia region (Hong Kong), because that service is not offered in an Australian region. Information you submit through forms on this website (such as the contact form or an assessment) is processed there and delivered to us by email through SendGrid (Twilio), which operates in the United States. Website content is served from Sanity, which may also store data outside Australia.
               </p>
             </div>
 

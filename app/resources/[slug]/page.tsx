@@ -7,18 +7,20 @@ import { sanityClient, urlFor } from '@/lib/sanity'
 import { whitepaperBySlugQuery } from '@/lib/queries'
 import BreadcrumbJsonLd from '@/components/structured-data/BreadcrumbJsonLd'
 
-interface Props { params: { slug: string } }
+interface Props { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
   let resource: any = null
-  try { resource = await sanityClient.fetch(whitepaperBySlugQuery, { slug: params.slug }) } catch {}
+  try { resource = await sanityClient.fetch(whitepaperBySlugQuery, { slug: slug }) } catch {}
   if (!resource) return { title: 'Resource Not Found' }
   return { title: resource.title, description: resource.description }
 }
 
 export default async function ResourcePage({ params }: Props) {
+  const { slug } = await params
   let resource: any = null
-  try { resource = await sanityClient.fetch(whitepaperBySlugQuery, { slug: params.slug }) } catch {}
+  try { resource = await sanityClient.fetch(whitepaperBySlugQuery, { slug: slug }) } catch {}
   if (!resource) notFound()
 
   const imageUrl = resource.coverImage ? urlFor(resource.coverImage).width(1200).height(630).url() : undefined
@@ -35,7 +37,7 @@ export default async function ResourcePage({ params }: Props) {
       <BreadcrumbJsonLd items={[
         { name: 'Home', url: 'https://stealthcyber.io' },
         { name: 'Resources', url: 'https://stealthcyber.io/resources' },
-        { name: resource.title, url: `https://stealthcyber.io/resources/${params.slug}` },
+        { name: resource.title, url: `https://stealthcyber.io/resources/${slug}` },
       ]} />
 
       <div className="bg-stealth-dark py-16">
