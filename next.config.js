@@ -4,7 +4,7 @@
  * the Next.js server (every page and API route on this site), so none of them
  * reached browsers. HSTS is left to the platform, which already sends it.
  *
- * script-src keeps 'unsafe-inline' because Next.js 14 inlines its bootstrap
+ * script-src keeps 'unsafe-inline' because Next.js inlines its bootstrap
  * scripts and this site has no nonce middleware. frame-ancestors 'none' and
  * X-Frame-Options together stop the site being framed (clickjacking).
  */
@@ -40,11 +40,15 @@ const nextConfig = {
   // Azure Static Web Apps supports hybrid Next.js rendering natively.
   // Remove output: 'export' so dynamic routes work with ISR/SSR.
   // Only Sanity's image path can be fed to the optimiser, which narrows the
-  // image-optimisation denial-of-service exposure in Next.js 14. (`domains`
+  // image-optimisation denial-of-service exposure. (`domains`
   // allowed any path on the host.)
   images: {
     remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io', pathname: '/images/**' }],
   },
+  // Standalone output traces only the files the server needs. Without it the
+  // Next 15 server bundle exceeds the Static Web Apps function size limit and
+  // the deploy fails with "Failed to deploy the Azure Functions".
+  output: 'standalone',
   // Don't advertise the framework in an `x-powered-by` header.
   poweredByHeader: false,
   async headers() {

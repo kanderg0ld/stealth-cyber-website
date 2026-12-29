@@ -7,11 +7,12 @@ import { postBySlugQuery } from '@/lib/queries'
 import ArticleJsonLd from '@/components/structured-data/ArticleJsonLd'
 import BreadcrumbJsonLd from '@/components/structured-data/BreadcrumbJsonLd'
 
-interface Props { params: { slug: string } }
+interface Props { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params
   let post: any = null
-  try { post = await sanityClient.fetch(postBySlugQuery, { slug: params.slug }) } catch {}
+  try { post = await sanityClient.fetch(postBySlugQuery, { slug: slug }) } catch {}
   if (!post) return { title: 'Post Not Found' }
   return {
     title: post.title,
@@ -21,8 +22,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function BlogPostPage({ params }: Props) {
+  const { slug } = await params
   let post: any = null
-  try { post = await sanityClient.fetch(postBySlugQuery, { slug: params.slug }) } catch {}
+  try { post = await sanityClient.fetch(postBySlugQuery, { slug: slug }) } catch {}
   if (!post) notFound()
 
   const imageUrl = post.mainImage ? urlFor(post.mainImage).width(1200).height(630).url() : undefined
@@ -32,7 +34,7 @@ export default async function BlogPostPage({ params }: Props) {
       <ArticleJsonLd
         title={post.title}
         description={post.excerpt || ''}
-        url={`https://stealthcyber.io/blog/${params.slug}`}
+        url={`https://stealthcyber.io/blog/${slug}`}
         publishedAt={post.publishedAt}
         authorName={post.author?.name || 'Stealth Cyber'}
         imageUrl={imageUrl}
@@ -40,7 +42,7 @@ export default async function BlogPostPage({ params }: Props) {
       <BreadcrumbJsonLd items={[
         { name: 'Home', url: 'https://stealthcyber.io' },
         { name: 'Blog', url: 'https://stealthcyber.io/blog' },
-        { name: post.title, url: `https://stealthcyber.io/blog/${params.slug}` },
+        { name: post.title, url: `https://stealthcyber.io/blog/${slug}` },
       ]} />
 
       <article className="bg-stealth-dark py-16">
