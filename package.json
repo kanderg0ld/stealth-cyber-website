@@ -18,15 +18,15 @@
     "clsx": "^2.1.1",
     "lucide-react": "^0.414.0",
     "next": "15.5.31",
-    "next-sanity": "^9.12.3",
+    "next-sanity": "^13.6.1",
     "next-seo": "^6.6.0",
     "next-sitemap": "^4.2.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-is": "^19.2.4",
-    "sanity": "^3.99.0",
+    "sanity": "^7.1.0",
     "styled-components": "^6.1.0",
-    "zod": "^4.3.6"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@types/node": "^20",
