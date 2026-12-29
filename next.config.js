@@ -45,6 +45,10 @@ const nextConfig = {
   images: {
     remotePatterns: [{ protocol: 'https', hostname: 'cdn.sanity.io', pathname: '/images/**' }],
   },
+  // Standalone output traces only the files the server needs. Without it the
+  // Next 15 server bundle exceeds the Static Web Apps function size limit and
+  // the deploy fails with "Failed to deploy the Azure Functions".
+  output: 'standalone',
   // Don't advertise the framework in an `x-powered-by` header.
   poweredByHeader: false,
   async headers() {
