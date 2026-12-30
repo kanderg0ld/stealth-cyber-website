@@ -11,21 +11,19 @@
   "dependencies": {
     "@portabletext/react": "^3.1.0",
     "@radix-ui/react-tabs": "^1.1.21",
+    "@sanity/client": "^8.18.0",
     "@sanity/image-url": "^1.0.2",
-    "@sanity/vision": "^3.0.0",
     "@sendgrid/mail": "^8.1.6",
     "@tailwindcss/typography": "^0.5.19",
     "clsx": "^2.1.1",
+    "groq": "^7.1.0",
     "lucide-react": "^0.414.0",
     "next": "15.5.31",
-    "next-sanity": "^9.12.3",
     "next-seo": "^6.6.0",
     "next-sitemap": "^4.2.3",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "react-is": "^19.2.4",
-    "sanity": "^3.99.0",
-    "styled-components": "^6.1.0",
     "zod": "^4.3.6"
   },
   "devDependencies": {
@@ -35,8 +33,12 @@
     "autoprefixer": "^10.0.1",
     "eslint": "^8",
     "eslint-config-next": "15.5.31",
-    "postcss": "^8",
+    "postcss": "^8.5.35",
     "tailwindcss": "^3.4.1",
     "typescript": "^5"
+  },
+  "overrides": {
+    "postcss": "$postcss",
+    "postcss-selector-parser": "^6.1.6"
   }
 }

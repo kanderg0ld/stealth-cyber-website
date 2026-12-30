@@ -36,3 +36,8 @@ next-env.d.ts
 # sitemap
 public/sitemap*.xml
 public/robots.txt
+
+# Sanity Studio (separate package)
+/studio/node_modules
+/studio/dist
+/studio/.sanity
